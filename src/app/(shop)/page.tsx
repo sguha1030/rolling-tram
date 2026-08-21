@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND, stops } from "@/lib/data";
+import { BRAND, stopIsBoarding, stops } from "@/lib/data";
 import { money } from "@/lib/format";
 import { useTram } from "@/lib/store";
 import { CapacityMeter } from "@/components/CapacityMeter";
@@ -11,7 +11,7 @@ import { TramMark } from "@/components/TramMark";
 
 export default function HomePage() {
   const { products, remaining, slots } = useTram();
-  const activeStops = stops.filter((s) => s.status === "active");
+  const activeStops = stops.filter((s) => stopIsBoarding(s, products));
   const featured = products.filter((p) => p.active).slice(0, 3);
   const slotsLeft = slots.reduce((s, x) => s + Math.max(0, x.capacity - x.booked), 0);
 

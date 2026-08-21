@@ -579,3 +579,6 @@ export const getProduct = (id: string) => products.find((p) => p.id === id);
 export const getStop = (id: string) => stops.find((s) => s.id === id);
 export const productsAtStop = (stopId: string) =>
   products.filter((p) => p.stopId === stopId);
+
+export const stopIsBoarding = (stop: TramStop, live: Product[]) =>
+  stop.status === "active" && live.some((p) => p.stopId === stop.id && p.active);

@@ -59,13 +59,20 @@ export default function AnalyticsPage() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <Breakdown title="Most popular dishes" rows={stats.byProduct} unit="sold" />
+        <Breakdown
+          title="Most popular dishes (all orders)"
+          rows={stats.byProduct}
+          unit="sold"
+        />
         <Breakdown title="Acquisition source" rows={stats.bySource} unit="orders" />
         <Breakdown title="Delivery ZIP codes" rows={stats.byZip} unit="orders" />
       </div>
 
       <section className="card p-4">
-        <h2 className="font-display text-lg">Product sell-through</h2>
+        <h2 className="font-display text-lg">Current batch sell-through</h2>
+        <p className="text-[11px] text-tram-ink/50">
+          Against today&apos;s batch size — restocking a dish starts a fresh batch.
+        </p>
         <div className="mt-3 space-y-3">
           {products
             .filter((p) => p.capacity > 0)

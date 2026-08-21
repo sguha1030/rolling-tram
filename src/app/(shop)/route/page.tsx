@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { stops } from "@/lib/data";
+import { stopIsBoarding, stops } from "@/lib/data";
 import { useTram } from "@/lib/store";
 import { ProductImage } from "@/components/ProductImage";
 
@@ -22,7 +22,7 @@ export default function RoutePage() {
       <ol className="relative space-y-4 pl-8">
         <span className="absolute bottom-4 left-[13px] top-4 w-[3px] rounded bg-tram-green/15" />
         {stops.map((stop) => {
-          const active = stop.status === "active";
+          const active = stopIsBoarding(stop, products);
           const stopProducts = products.filter((p) => p.stopId === stop.id);
           const available = stopProducts.filter((p) => p.active && remaining(p.id) > 0);
           return (
@@ -94,7 +94,9 @@ export default function RoutePage() {
                         Coming soon
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11px] text-tram-ink/45">{stop.openingNote}</p>
+                    <p className="mt-1.5 text-[11px] text-tram-ink/45">
+                      {stop.openingNote ?? "Closed for this weekend's route"}
+                    </p>
                   </div>
                 </div>
               )}

@@ -229,7 +229,11 @@ export function TramProvider({ children }: { children: React.ReactNode }) {
         const tax = round(subtotal * TAX_RATE);
         const slot = prev.slots.find((s) => s.id === details.slotId);
         const firstProduct = prev.products.find((p) => p.id === lines[0].productId);
-        const nextNumber = 47 + prev.orders.filter((o) => o.id.startsWith("TRT-")).length;
+        const highest = prev.orders.reduce((max, o) => {
+          const parsed = Number(o.id.replace("TRT-", ""));
+          return Number.isFinite(parsed) && parsed > max ? parsed : max;
+        }, 0);
+        const nextNumber = highest + 1;
 
         const order: Order = {
           id: `TRT-${String(nextNumber).padStart(4, "0")}`,
