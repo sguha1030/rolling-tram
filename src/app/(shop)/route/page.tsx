@@ -73,22 +73,29 @@ export default function RoutePage() {
                   </div>
                 </Link>
               ) : (
-                <div className="card overflow-hidden bg-white/60 p-4 opacity-80">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-ticket text-[10px] tracking-[0.24em] text-tram-ink/40">
-                        STOP {stop.number}
-                      </p>
-                      <p className="font-display text-lg leading-tight text-tram-ink/70">
-                        {stop.name}
-                      </p>
-                      <p className="text-[11px] text-tram-ink/50">{stop.tagline}</p>
+                <div className="card flex gap-3 overflow-hidden bg-white/60 p-3">
+                  <ProductImage
+                    src={stop.image}
+                    name={stop.name}
+                    className="h-[62px] w-[62px] shrink-0 rounded-lg opacity-45 grayscale"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-ticket text-[10px] tracking-[0.24em] text-tram-ink/40">
+                          STOP {stop.number}
+                        </p>
+                        <p className="font-display text-lg leading-tight text-tram-ink/70">
+                          {stop.name}
+                        </p>
+                        <p className="text-[11px] text-tram-ink/50">{stop.tagline}</p>
+                      </div>
+                      <span className="chip bg-tram-green/8 text-tram-ink/50">
+                        Coming soon
+                      </span>
                     </div>
-                    <span className="chip bg-tram-green/8 text-tram-ink/50">
-                      Coming soon
-                    </span>
+                    <p className="mt-1.5 text-[11px] text-tram-ink/45">{stop.openingNote}</p>
                   </div>
-                  <p className="mt-2 text-[11px] text-tram-ink/45">{stop.openingNote}</p>
                 </div>
               )}
             </li>
