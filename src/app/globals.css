@@ -3,25 +3,91 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-tram-paper text-tram-ink font-body antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .tram-shell {
+    @apply mx-auto w-full max-w-[480px] min-h-screen bg-tram-paper shadow-lift relative;
   }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition active:scale-[0.98] disabled:opacity-40 disabled:active:scale-100;
+  }
+
+  .btn-primary {
+    @apply btn bg-tram-green text-tram-cream shadow-card hover:bg-tram-moss;
+  }
+
+  .btn-gold {
+    @apply btn bg-tram-brass text-tram-ink hover:bg-tram-gold;
+  }
+
+  .btn-outline {
+    @apply btn border border-tram-green/30 bg-transparent text-tram-green hover:bg-tram-green/5;
+  }
+
+  .card {
+    @apply rounded-2xl border border-tram-green/10 bg-white shadow-card;
+  }
+
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-tram-green/60;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-tram-green/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-tram-brass focus:ring-2 focus:ring-tram-brass/30;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider;
+  }
+}
+
+.ticket-edge {
+  --notch: 16px;
+  -webkit-mask-image: radial-gradient(
+      circle at left center,
+      transparent var(--notch),
+      #000 calc(var(--notch) + 0.5px)
+    ),
+    radial-gradient(
+      circle at right center,
+      transparent var(--notch),
+      #000 calc(var(--notch) + 0.5px)
+    );
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(
+      circle at left center,
+      transparent var(--notch),
+      #000 calc(var(--notch) + 0.5px)
+    ),
+    radial-gradient(
+      circle at right center,
+      transparent var(--notch),
+      #000 calc(var(--notch) + 0.5px)
+    );
+  mask-composite: intersect;
+}
+
+.dashed-rule {
+  background-image: linear-gradient(
+    90deg,
+    rgba(6, 23, 15, 0.35) 0 8px,
+    transparent 8px 16px
+  );
+  background-size: 16px 1px;
+  background-repeat: repeat-x;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
