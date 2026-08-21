@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Rolling Tram — Ordering App Mockup
 
-## Getting Started
+Clickable, mobile-first mockup for **The Rolling Tram**, a weekend Indian street-food cloud kitchen.
+The whole experience is framed as boarding a Kolkata tram: the menu is a *route*, cuisines are *stops*,
+and every order produces a digital *Tram Ticket*.
 
-First, run the development server:
+No backend — all data is seeded mock data held in React context and persisted to `localStorage`,
+so the flow is fully clickable and resets with one button in the founder console.
+
+## Stack
+
+Next.js 14 (App Router) · TypeScript · Tailwind CSS
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run lint
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Screens
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Customer
 
-## Learn More
+| Route | Screen |
+| --- | --- |
+| `/` | Home — brand hero, active route, featured food, **BOARD THE TRAM** |
+| `/route` | Tram Route — five stops, active and coming soon |
+| `/stop/[stopId]` | Tram Stop — menu for that stop |
+| `/item/[productId]` | Food detail — gallery, ingredients, allergens, add-ons |
+| `/cart` | Cart — quantities, add-ons, totals |
+| `/delivery` | Delivery details, ZIP check, weekend time slots |
+| `/payment` | Mock payment (card / Apple Pay / Google Pay) |
+| `/ticket/[orderId]` | Tram Ticket with barcode |
+| `/track`, `/track/[orderId]` | Ticket Issued → Kitchen Station → Boarding → Tram En Route → Delivered |
 
-To learn more about Next.js, take a look at the following resources:
+Founder console
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Screen |
+| --- | --- |
+| `/admin` | Weekend orders, slot utilisation, kitchen prep list, status control |
+| `/admin/menu` | Price, capacity, sold-out/restock, stop open/close |
+| `/admin/analytics` | Repeat rate, popularity, acquisition source, ZIP spread |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Payments, WhatsApp links and delivery tracking are simulated; no money moves and no messages are sent.
+- Product photography for dishes not yet shot is AI-generated placeholder imagery.
+- Demo helpers: "Fill demo card" on payment, "Advance status" on tracking, "Reset demo" in the admin header.
